@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Seu primeiro vídeo animado com IA</title>
+<meta name="description" content="Responda 6 perguntas e leve a primeira frase e o plano do seu primeiro vídeo animado com IA.">
+<meta property="og:title" content="Qual história você consegue animar com IA esta semana?">
+<meta property="og:description" content="Quiz grátis de 1 minuto.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--g:#15803d;--ink:#111412;--mute:#59605b;--line:#dcdfdc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+#app{width:min(448px,100% - 32px);margin:auto;padding:16px 0 56px}
+h1,h2{letter-spacing:-.025em;line-height:1.14;text-wrap:balance;text-align:center;margin:0 0 10px}h1{font-size:32px;font-weight:800}h2{font-size:27px;font-weight:800}
+h3{font-size:20px;line-height:1.25;margin:36px 0 12px}p{margin:0 0 14px}.c{text-align:center}.m{color:var(--mute)}small{display:block;font-weight:400;font-size:14px;color:var(--mute);line-height:1.45}
+img{max-width:100%;display:block}mark{background:var(--g);color:#fff;padding:0 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.bar{display:flex;align-items:center;gap:8px;height:48px;margin-bottom:20px}.bar button{width:44px;height:44px;margin-left:-12px;border:0;background:none;cursor:pointer;color:var(--ink)}.bar svg{width:22px;display:block;margin:auto}.bar div{flex:1;height:8px;border-radius:4px;background:#e6e8e6;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:4px;transition:width .4s}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:8px 18px;border:0;border-radius:12px;background:var(--g);color:#fff;font:700 18px/1.2 Inter,sans-serif;text-decoration:none;cursor:pointer;margin:18px 0 10px;transition:background .15s,transform .1s}.cta:hover{background:#11692f}.cta:active{transform:scale(.985)}.cta:disabled{background:#c8cdc9;color:#4b524d;cursor:default}
+.op{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:12px 16px;margin-bottom:10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:600 17px/1.3 Inter,sans-serif;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}.op:hover{border-color:var(--g)}.op.on{border-color:var(--g);background:#edf7f0}
+.op::after{content:"";margin-left:auto;flex:none;width:20px;height:20px;border:2px solid #9aa19c;border-radius:50%}.op.on::after{border:6px solid var(--g)}.multi .op::after{border-radius:5px}.multi .op.on::after{border:0;background:var(--g)}
+.tela{animation:t .3s ease-out}@keyframes t{from{opacity:0;transform:translateX(22px)}}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}h1:focus,h2:focus{outline:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.leque{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.leque img{border-radius:10px;width:100%}.leque p{font-size:14px;margin:6px 0 0;text-align:center;font-weight:600}
+.uma{width:62%;margin:14px auto;border-radius:12px}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ab .op{flex-direction:column;justify-content:center;text-align:center;gap:4px;margin:0;min-height:104px}.ab .op::after{display:none}.ab b{font-size:30px;line-height:1}
+.num{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:12px;margin:18px 0;text-align:center}.num div{padding:14px 10px}.num div+div{border-left:1.5px solid var(--line)}.num b{display:block;font-size:42px;font-weight:800;line-height:1.1}
+dl{border:1.5px solid var(--line);border-radius:12px;margin:18px 0}dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 16px}dl div+div{border-top:1px solid var(--line)}dt{color:var(--mute)}dd{margin:0;font-weight:700;text-align:right}
+.plano{list-style:none;padding:0;margin:0}.plano li{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.plano b{color:var(--g)}
+.cens{background:#f4f5f3;border-radius:12px;padding:16px;font-size:16px}.cens p{margin:0}.tapa{position:relative;margin-top:4px;overflow:hidden}.tapa p{filter:blur(6px);user-select:none;-webkit-user-select:none}.tapa button{position:absolute;inset:0;margin:auto;width:fit-content;height:48px;padding:0 22px;border:0;border-radius:8px;background:var(--ink);color:#fff;font:700 17px Inter,sans-serif;cursor:pointer}
+.item{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.item img{border:1px solid var(--line);border-radius:10px;height:150px;width:112px;object-fit:cover;object-position:top}.item b{display:block;font-size:18px;line-height:1.25;margin-bottom:4px}.item p{margin:0;font-size:16px;color:var(--mute)}
+.preco{border:2px solid var(--ink);border-radius:12px;padding:18px;margin-top:28px;text-align:center}.preco strong{display:block;font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.crono{margin-top:28px;padding:18px;border-radius:12px;background:#fdecea;color:#a01616;text-align:center;font-weight:600}.crono p{margin:0}.crono div{display:flex;justify-content:center;gap:10px;margin:12px 0}.crono span{width:84px;padding:10px 0;border-radius:10px;background:#fff;font-size:14px}.crono b{display:block;font-size:36px;line-height:1.1;font-variant-numeric:tabular-nums}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:44px}details p{color:var(--mute)}
+</style>
+</head>
+<body>
+<div id="app"><div class="tela">
+<h1 style="margin-top:68px">Qual história você consegue animar com IA <mark>esta semana?</mark></h1>
+<p class="c">Responda 6 perguntas e leve a primeira frase e o plano do seu primeiro vídeo.</p>
+<div class="leque"><img src="capa3.jpg" alt="Capa Troquei meu amigo por feijão"><img src="capa2.jpg" alt="Capa A pizza que eu não pedi"><img src="capa0.jpg" alt="Capa Ele já tinha entrado"></div>
+<button class="cta" type="button" id="ini">Começar</button><small class="c">Grátis. Leva cerca de 1 minuto.</small></div></div>
+<script>{
+/* Dono: preencha aqui. Sem preço e link normais, a compra fica desligada.
+   O cronômetro só aparece com promo e linkPromo. Quando zera, a página troca para o preço normal
+   e não volta atrás naquele navegador. Os dois links precisam cobrar mesmo o preço escrito. */
+const OFERTA={preco:'R$ 19,99',link:'',promo:'',linkPromo:'',minutos:5};
+let fimMem=0;
+const fimPromo=()=>{let f=fimMem;try{f=+localStorage.getItem('quiz-fim')||f}catch{}if(!f){f=Date.now()+OFERTA.minutos*6e4;try{localStorage.setItem('quiz-fim',f)}catch{}}return fimMem=f};
+const temPromo=()=>OFERTA.preco&&OFERTA.link&&OFERTA.promo&&OFERTA.linkPromo;
+const relogio=()=>{const x=Math.max(0,Math.ceil((fimPromo()-Date.now())/1e3));return[x,String(x/60|0).padStart(2,'0'),String(x%60).padStart(2,'0')]};
+const caixa=()=>{const [x,m,g]=temPromo()?relogio():[0],p=x>0,ok=OFERTA.preco&&OFERTA.link;
+return `${p?`<div class="crono"><p>Seu desconto por terminar o quiz acaba em</p><div role="timer" aria-label="Tempo restante do desconto"><span><b id="mm">${m}</b>min</span><span><b id="ss">${g}</b>seg</span></div><p>Depois, o preço passa para ${OFERTA.preco}.</p></div>`:''}<div class="preco">Curso completo${p?`<br><s>${OFERTA.preco}</s>`:''}<strong>${p?OFERTA.promo:OFERTA.preco||'Preço em breve'}</strong>${temPromo()&&!p?'<span class="m">O desconto acabou. Este é o preço normal.</span>':''}${ok?`<a class="cta" href="${p?OFERTA.linkPromo:OFERTA.link}">${p?'Quero com desconto':'Quero o curso'}</a>`:'<button class="cta" type="button" disabled>Compras ainda não abertas</button>'}<small>7 dias para desistir e receber todo o dinheiro de volta.</small></div>`};
+const app=document.getElementById('app'),R={};let n=0;
+const T={
+misterio:{n:'Mistério',f:'todo mundo sabe, menos eu',a:'No meu prédio, todo mundo sabe que o elevador não para no 7. Hoje ele parou.'},
+comedia:{n:'Comédia absurda',f:'troca ruim',a:'Troquei minha irmã por um lanche. O lanche acabou.'},
+sobrev:{n:'Sobrevivência',f:'sobrevivência em dias',a:'Dia 1 preso no mercado. As prateleiras estão andando.'},
+real:{n:'Vida real',f:'cinco estágios',a:'Liguei pro meu chefe dizendo que estava doente. Ele estava atrás de mim na fila.'}};
+const TR={ideia:['Falta de ideia','Aula 3, trends, e aula 4, história'],desenho:['Não saber desenhar','Aula 5, cenas com personagem fixo'],edicao:['Edição','Aula 7, montagem passo a passo'],rosto:['Não querer aparecer','Aula 6, narração com voz'],views:['Vídeo que não anda','Aula 2, o que prende, e aula 8, números']};
+const D={a:7,b:5,c:3};
+const Q=[
+{k:'nivel',t:'Você já postou vídeo curto?',o:[['nunca','Nunca postei'],['pouco','Já postei alguns'],['sempre','Posto toda semana']]},
+{k:'trava',t:'O que mais trava você?',o:[['ideia','Não sei o que contar'],['desenho','Não sei desenhar nem animar'],['edicao','Edição me dá preguiça'],['rosto','Não quero mostrar o rosto'],['views','Eu posto e ninguém vê']]},
+{x:'prova'},
+{k:'tipo',t:'Que história você faria?',o:Object.keys(T).map(k=>[k,T[k].n,T[k].a])},
+{x:'ab'},{x:'abr'},
+{k:'tempo',t:'Quanto tempo você tem por dia?',o:[['a','Uns 20 minutos'],['b','De 30 minutos a 1 hora'],['c','Mais de 1 hora']]},
+{k:'rede',t:'Onde você quer postar?',s:'Pode marcar mais de uma.',multi:1,o:[['Shorts','YouTube Shorts'],['Reels','Instagram Reels'],['TikTok','TikTok']]},
+{x:'monta'},{x:'plano'},{x:'oferta'}];
+const X={
+prova:()=>`<h2 tabindex="-1">Dá para começar sem desenhar e sem aparecer</h2><p class="c">Estes vídeos são do nosso canal. Desenho, voz e movimento foram feitos com IA.</p><div class="leque"><div><img src="capa2.jpg" alt="A pizza que eu não pedi"><p>4.030 views</p></div><div><img src="capa3.jpg" alt="Troquei meu amigo por feijão"><p>2.352 views</p></div><div><img src="capa0.jpg" alt="Ele já tinha entrado"><p>1.439 views</p></div></div><small class="c">Views no Instagram em 28/12/2026. É o resultado do nosso canal; o seu pode ser maior ou menor.</small><button class="cta" type="button" data-n>Continuar</button>`,
+ab:()=>`<h2 tabindex="-1">Bateram na porta com uma pizza que você não pediu</h2><img class="uma" src="capa2.jpg" alt="Menino assustado com uma pizza, ao lado de um entregador estranho. Na caixa está escrito: não abre a porta"><p class="c">Na tampa está escrito: “não abre a porta”. E agora?</p><div class="ab"><button class="op" type="button" data-ab="A"><b>A</b>Abro a porta</button><button class="op" type="button" data-ab="B"><b>B</b>Pulo a janela</button></div>`,
+abr:()=>`<h2 tabindex="-1">${R.ab==='A'?'Você escolheu A. Nosso público escolheu B.':'Você escolheu B. Nosso público também.'}</h2><p class="c">Comparamos quatro vídeos nossos no YouTube:</p><div class="num"><div><b>17</b>comentários com escolha A ou B</div><div><b>0</b>comentários sem escolha</div></div><p class="c">É um dos truques simples que você aprende na aula 2.</p><small class="c">Dois vídeos de cada tipo, 28/12/2026. Amostra pequena.</small><button class="cta" type="button" data-n>Continuar</button>`,
+monta:()=>`<h2 tabindex="-1" style="margin-top:120px">Montando seu plano</h2><p class="c m">${T[R.tipo].n}, ${D[R.tempo]} dias, ${R.rede.join(' e ')}</p>`,
+plano:()=>{const t=T[R.tipo],d=D[R.tempo],P={7:[['Dia 1','Ferramentas e trend'],['Dia 2','Roteiro'],['Dia 3','Personagem'],['Dias 4 e 5','Oito cenas'],['Dia 6','Voz e clipes'],['Dia 7','Montar e postar']],5:[['Dia 1','Ferramentas, trend e roteiro'],['Dia 2','Personagem'],['Dia 3','Oito cenas'],['Dia 4','Voz e clipes'],['Dia 5','Montar e postar']],3:[['Dia 1','Ferramentas, trend e roteiro'],['Dia 2','Personagem e cenas'],['Dia 3','Voz, montagem e post']]}[d];
+return `<h1 tabindex="-1">Seu primeiro vídeo: <mark>${t.n}</mark></h1><dl><div><dt>Comece com</dt><dd>${t.a}</dd></div><div><dt>Sua trava</dt><dd>${TR[R.trava][0]}</dd></div><div><dt>Onde resolver</dt><dd>${TR[R.trava][1]}</dd></div><div><dt>Postar em</dt><dd>${R.rede.join(', ')}</dd></div></dl><h3>Seu plano de ${d} dias</h3><ul class="plano">${P.map(p=>`<li><b>${p[0]}</b><span>${p[1]}</span></li>`).join('')}</ul><small style="margin-top:10px">Ritmo sugerido. No primeiro vídeo é normal levar mais.</small><h3>Seu prompt</h3><div class="cens"><p>Escreva um roteiro original de vídeo vertical narrado que comece com: "${t.a}"</p><div class="tapa"><p aria-hidden="true">${'veja no curso '.repeat(17)}</p><button type="button" data-n>Veja no curso!</button></div></div><button class="cta" type="button" data-n>Ver o curso completo</button>`},
+oferta:()=>`<h1 tabindex="-1">Do prompt ao vídeo postado, em oito aulas</h1><p class="c">Você já tem o plano. O curso traz o prompt inteiro e cada passo.</p>
+<div class="item"><img src="aula-3.jpg" alt="Tela da aula 3 do curso"><div><b>8 aulas curtas</b><p>Quatro passos por aula. Você termina com um vídeo.</p></div></div>
+<div class="item"><img src="aula-4.jpg" alt="Tela da aula 4 do curso"><div><b>Prompts para copiar</b><p>História, personagem, cena, movimento, capa e título.</p></div></div>
+<div class="item"><img src="skills.jpg" alt="Tela das skills do curso"><div><b>3 skills para o Claude</b><p>Você escreve uma linha e recebe roteiro, cenas ou análise.</p></div></div>
+<div id="cx">${caixa()}</div>
+<h3>Dúvidas</h3>
+<details><summary>Preciso saber desenhar ou editar?</summary><p>Não. A IA desenha e a aula 7 mostra a montagem passo a passo.</p></details>
+<details><summary>Vou gastar com ferramentas?</summary><p>Dá para fazer o primeiro vídeo em planos grátis, com limites. Para ganhar dinheiro com o canal, a voz do ElevenLabs exige plano pago, a partir de US$ 6 por mês, ou você grava a sua.</p></details>
+<details><summary>Vou viralizar ou ganhar dinheiro?</summary><p>Ninguém pode garantir isso. Você aprende a fazer vídeos melhores e a testar o que funciona no seu canal.</p></details>
+<details><summary>Como eu recebo?</summary><p>Você baixa uma pasta e abre o curso no navegador do computador. As aulas funcionam sem internet; as ferramentas de IA precisam dela.</p></details>
+<details><summary>Tem idade mínima?</summary><p>O Google Flow, usado nos clipes, é para maiores de 18 anos. Menor de idade precisa de um responsável na compra.</p></details>`};
+const Voltar='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+let tm=0,tk=0;
+const show=()=>{clearTimeout(tm);const q=Q[n];
+app.innerHTML=`<div class="bar"><button type="button" aria-label="Voltar" id="v">${Voltar}</button><div role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round((n+1)/Q.length*100)}"><i style="width:${(n+1)/Q.length*100}%"></i></div></div><div class="tela ${q.multi?'multi':''}">${q.x?X[q.x]():`<h2 tabindex="-1" ${q.s?'':'style="margin-bottom:22px"'}>${q.t}</h2>${q.s?`<p class="c m">${q.s}</p>`:''}<div>${q.o.map(o=>`<button class="op" type="button" data-v="${o[0]}" aria-pressed="false"><span>${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</span></button>`).join('')}</div>${q.multi?'<button class="cta" type="button" id="ok" disabled>Continuar</button>':''}`}</div>`;
+app.querySelector('h1,h2').focus({preventScroll:true});scrollTo(0,0);
+const mark=()=>app.querySelectorAll('[data-v]').forEach(b=>{const on=q.multi?(R[q.k]||[]).includes(b.dataset.v):R[q.k]===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+if(q.k){mark();const ok=document.getElementById('ok');if(ok)ok.disabled=!(R[q.k]||[]).length;
+app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(q.multi){const a=R[q.k]||[];R[q.k]=a.includes(v)?a.filter(x=>x!==v):[...a,v];mark();ok.disabled=!R[q.k].length}else{R[q.k]=v;mark();clearTimeout(tm);tm=setTimeout(()=>go(1),260)}});if(ok)ok.onclick=()=>go(1)}
+app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>go(1));app.querySelectorAll('[data-ab]').forEach(b=>b.onclick=()=>{R.ab=b.dataset.ab;go(1)});
+document.getElementById('v').onclick=()=>go(-1);clearInterval(tk);if(q.x==='oferta'&&temPromo()&&relogio()[0]>0)tk=setInterval(()=>{const[x,m,g]=relogio();if(x<=0){clearInterval(tk);document.getElementById('cx').innerHTML=caixa()}else{document.getElementById('mm').textContent=m;document.getElementById('ss').textContent=g}},250);if(q.x==='monta')tm=setTimeout(()=>go(1),1400);
+};
+const inicio=app.innerHTML;
+const home=()=>{clearInterval(tk);app.innerHTML=inicio;document.getElementById('ini').onclick=()=>{n=0;show()}};
+const go=d=>{n+=d;if(Q[n]&&Q[n].x==='monta'&&d<0)n--;n<0?(n=0,home()):show()};
+home();
+}</script>
+</body>
+</html>
