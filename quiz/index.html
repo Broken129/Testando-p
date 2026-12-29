@@ -32,6 +32,7 @@ dl{border:1.5px solid var(--line);border-radius:12px;margin:18px 0}dl div{displa
 .cens{background:#f4f5f3;border-radius:12px;padding:16px;font-size:16px}.cens p{margin:0}.tapa{position:relative;margin-top:4px;overflow:hidden}.tapa p{filter:blur(6px);user-select:none;-webkit-user-select:none}.tapa button{position:absolute;inset:0;margin:auto;width:fit-content;height:48px;padding:0 22px;border:0;border-radius:8px;background:var(--ink);color:#fff;font:700 17px Inter,sans-serif;cursor:pointer}
 .item{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.item img{border:1px solid var(--line);border-radius:10px;height:150px;width:112px;object-fit:cover;object-position:top}.item b{display:block;font-size:18px;line-height:1.25;margin-bottom:4px}.item p{margin:0;font-size:16px;color:var(--mute)}
 .preco{border:2px solid var(--ink);border-radius:12px;padding:18px;margin-top:28px;text-align:center}.preco strong{display:block;font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.abre{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}.abre span{background:#f1f4f1;border-radius:8px;padding:10px 0;font-size:14px}.abre b{display:block;font-size:28px;line-height:1.15;font-variant-numeric:tabular-nums}
 .crono{margin-top:28px;padding:18px;border-radius:12px;background:#fdecea;color:#a01616;text-align:center;font-weight:600}.crono p{margin:0}.crono div{display:flex;justify-content:center;gap:10px;margin:12px 0}.crono span{width:84px;padding:10px 0;border-radius:10px;background:#fff;font-size:14px}.crono b{display:block;font-size:36px;line-height:1.1;font-variant-numeric:tabular-nums}
 details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:44px}details p{color:var(--mute)}
 </style>
@@ -46,12 +47,14 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:6
 /* Dono: preencha aqui. Sem preço e link normais, a compra fica desligada.
    O cronômetro só aparece com promo e linkPromo. Quando zera, a página troca para o preço normal
    e não volta atrás naquele navegador. Os dois links precisam cobrar mesmo o preço escrito. */
+const ABRE=Date.parse('2027-01-07T00:00:00-03:00'); /* lançamento: 7 de janeiro de 2027 */
+const falta=()=>{const x=Math.max(0,Math.ceil((ABRE-Date.now())/1e3));return[x,...[x/86400|0,(x%86400)/3600|0,(x%3600)/60|0,x%60].map(v=>String(v).padStart(2,'0'))]};
 const OFERTA={preco:'R$ 19,99',link:'',promo:'',linkPromo:'',minutos:5};
 let fimMem=0;
 const fimPromo=()=>{let f=fimMem;try{f=+localStorage.getItem('quiz-fim')||f}catch{}if(!f){f=Date.now()+OFERTA.minutos*6e4;try{localStorage.setItem('quiz-fim',f)}catch{}}return fimMem=f};
 const temPromo=()=>OFERTA.preco&&OFERTA.link&&OFERTA.promo&&OFERTA.linkPromo;
 const relogio=()=>{const x=Math.max(0,Math.ceil((fimPromo()-Date.now())/1e3));return[x,String(x/60|0).padStart(2,'0'),String(x%60).padStart(2,'0')]};
-const caixa=()=>{const [x,m,g]=temPromo()?relogio():[0],p=x>0,ok=OFERTA.preco&&OFERTA.link;
+const caixa=()=>{const F=falta();if(F[0]>0)return `<div class="preco">Lançamento em 7 de janeiro<strong>${OFERTA.preco||''}</strong><div class="abre" role="timer" aria-label="Tempo até o lançamento">${['dias','horas','min','seg'].map((n,i)=>`<span><b>${F[i+1]}</b>${n}</span>`).join('')}</div><a class="cta" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=${encodeURIComponent('Abre o curso de vídeos animados com IA')}&amp;dates=20270107/20270108&amp;details=${encodeURIComponent(location.protocol==='https:'?location.href.split(/[?#]/)[0]:'')}">Me lembrar no dia 7</a><small>Salva um lembrete no Google Agenda. 7 dias para desistir e receber todo o dinheiro de volta.</small></div>`;const [x,m,g]=temPromo()?relogio():[0],p=x>0,ok=OFERTA.preco&&OFERTA.link;
 return `${p?`<div class="crono"><p>Seu desconto por terminar o quiz acaba em</p><div role="timer" aria-label="Tempo restante do desconto"><span><b id="mm">${m}</b>min</span><span><b id="ss">${g}</b>seg</span></div><p>Depois, o preço passa para ${OFERTA.preco}.</p></div>`:''}<div class="preco">Curso completo${p?`<br><s>${OFERTA.preco}</s>`:''}<strong>${p?OFERTA.promo:OFERTA.preco||'Preço em breve'}</strong>${temPromo()&&!p?'<span class="m">O desconto acabou. Este é o preço normal.</span>':''}${ok?`<a class="cta" href="${p?OFERTA.linkPromo:OFERTA.link}">${p?'Quero com desconto':'Quero o curso'}</a>`:'<button class="cta" type="button" disabled>Compras ainda não abertas</button>'}<small>7 dias para desistir e receber todo o dinheiro de volta.</small></div>`};
 const app=document.getElementById('app'),R={};let n=0;
 const T={
@@ -97,7 +100,7 @@ const mark=()=>app.querySelectorAll('[data-v]').forEach(b=>{const on=q.multi?(R[
 if(q.k){mark();const ok=document.getElementById('ok');if(ok)ok.disabled=!(R[q.k]||[]).length;
 app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(q.multi){const a=R[q.k]||[];R[q.k]=a.includes(v)?a.filter(x=>x!==v):[...a,v];mark();ok.disabled=!R[q.k].length}else{R[q.k]=v;mark();clearTimeout(tm);tm=setTimeout(()=>go(1),260)}});if(ok)ok.onclick=()=>go(1)}
 app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>go(1));app.querySelectorAll('[data-ab]').forEach(b=>b.onclick=()=>{R.ab=b.dataset.ab;go(1)});
-document.getElementById('v').onclick=()=>go(-1);clearInterval(tk);if(q.x==='oferta'&&temPromo()&&relogio()[0]>0)tk=setInterval(()=>{const[x,m,g]=relogio();if(x<=0){clearInterval(tk);document.getElementById('cx').innerHTML=caixa()}else{document.getElementById('mm').textContent=m;document.getElementById('ss').textContent=g}},250);if(q.x==='monta')tm=setTimeout(()=>go(1),1400);
+document.getElementById('v').onclick=()=>go(-1);clearInterval(tk);if(q.x==='oferta'&&falta()[0]>0)tk=setInterval(()=>{const F=falta(),b=document.querySelectorAll('.abre b');if(F[0]<=0){show();return}b.forEach((e,i)=>e.textContent=F[i+1])},500);else if(q.x==='oferta'&&temPromo()&&relogio()[0]>0)tk=setInterval(()=>{const[x,m,g]=relogio();if(x<=0){clearInterval(tk);document.getElementById('cx').innerHTML=caixa()}else{document.getElementById('mm').textContent=m;document.getElementById('ss').textContent=g}},250);if(q.x==='monta')tm=setTimeout(()=>go(1),1400);
 };
 const inicio=app.innerHTML;
 const home=()=>{clearInterval(tk);app.innerHTML=inicio;document.getElementById('ini').onclick=()=>{n=0;show()}};
